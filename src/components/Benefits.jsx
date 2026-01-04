@@ -137,23 +137,36 @@ export default function Benefits() {
                             flexDirection: 'column',
                             justifyContent: 'space-between',
                             minHeight: '380px',
-                            boxShadow: '0 20px 50px rgba(22, 163, 74, 0.25)',
+                            boxShadow: '0 20px 50px rgba(22, 163, 74, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.1)',
+                            border: '1px solid rgba(255, 255, 255, 0.1)',
                             cursor: 'pointer',
-                            transition: 'box-shadow 0.3s ease',
+                            transition: 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)',
                         }}
                         onMouseEnter={(e) => {
-                            e.currentTarget.style.boxShadow = '0 30px 60px rgba(22, 163, 74, 0.35)';
+                            e.currentTarget.style.boxShadow = '0 30px 60px rgba(22, 163, 74, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.15)';
+                            e.currentTarget.style.borderColor = 'rgba(255, 255, 255, 0.2)';
                         }}
                         onMouseLeave={(e) => {
-                            e.currentTarget.style.boxShadow = '0 20px 50px rgba(22, 163, 74, 0.25)';
+                            e.currentTarget.style.boxShadow = '0 20px 50px rgba(22, 163, 74, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.1)';
+                            e.currentTarget.style.borderColor = 'rgba(255, 255, 255, 0.1)';
                         }}
                     >
+                        {/* Noise Texture Overlay */}
+                        <div style={{
+                            position: 'absolute',
+                            inset: 0,
+                            backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E")`,
+                            opacity: 0.03,
+                            mixBlendMode: 'overlay',
+                            pointerEvents: 'none',
+                        }}></div>
+
                         {/* Background Icon */}
                         <div style={{
                             position: 'absolute',
                             right: '-30px',
                             bottom: '-30px',
-                            opacity: 0.1,
+                            opacity: 0.08,
                         }}>
                             <MapPin size={280} strokeWidth={1} />
                         </div>
@@ -163,13 +176,14 @@ export default function Benefits() {
                                 width: '60px',
                                 height: '60px',
                                 borderRadius: '1rem',
-                                background: 'rgba(255, 255, 255, 0.2)',
+                                background: 'rgba(255, 255, 255, 0.15)',
                                 backdropFilter: 'blur(10px)',
                                 display: 'flex',
                                 alignItems: 'center',
                                 justifyContent: 'center',
                                 marginBottom: '1.5rem',
-                                border: '1px solid rgba(255, 255, 255, 0.1)',
+                                border: '1px solid rgba(255, 255, 255, 0.2)',
+                                boxShadow: '0 4px 12px rgba(0, 0, 0, 0.1)',
                             }}>
                                 <MapPin size={28} />
                             </div>
@@ -179,6 +193,7 @@ export default function Benefits() {
                                 fontWeight: 700,
                                 lineHeight: 1.1,
                                 marginBottom: '1rem',
+                                letterSpacing: '-0.02em',
                             }}>
                                 Right Where
                                 <br />You Are
@@ -190,7 +205,7 @@ export default function Benefits() {
                                 maxWidth: '320px',
                             }}>
                                 Forget the 5km drive to big markets. We're within 1-3km radius in Carsadang Bago II.
-                                <strong> Save gas, save time, shop local.</strong>
+                                <strong style={{ opacity: 1, fontWeight: 600 }}> Save gas, save time, shop local.</strong>
                             </p>
                         </div>
 
@@ -202,14 +217,15 @@ export default function Benefits() {
                             alignItems: 'center',
                             gap: '0.5rem',
                             padding: '0.75rem 1.25rem',
-                            background: 'rgba(255, 255, 255, 0.15)',
+                            background: 'linear-gradient(135deg, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0.1) 100%)',
                             backdropFilter: 'blur(10px)',
                             borderRadius: '9999px',
                             width: 'fit-content',
-                            border: '1px solid rgba(255, 255, 255, 0.1)',
+                            border: '1px solid rgba(255, 255, 255, 0.2)',
+                            boxShadow: '0 4px 12px rgba(0, 0, 0, 0.1)',
                         }}>
-                            <span style={{ fontSize: '1.5rem', fontWeight: 700 }}>1-3km</span>
-                            <span style={{ opacity: 0.8 }}>away from you</span>
+                            <span style={{ fontSize: '1.5rem', fontWeight: 700, letterSpacing: '-0.02em' }}>1-3km</span>
+                            <span style={{ opacity: 0.9, fontSize: '0.9rem' }}>away from you</span>
                         </div>
                     </motion.div>
 
@@ -229,11 +245,28 @@ export default function Benefits() {
                             flexDirection: 'column',
                             justifyContent: 'space-between',
                             minHeight: '180px',
-                            boxShadow: '0 15px 40px rgba(249, 115, 22, 0.25)',
+                            boxShadow: '0 15px 40px rgba(249, 115, 22, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.1)',
+                            border: '1px solid rgba(255, 255, 255, 0.1)',
                             cursor: 'pointer',
-                            transition: 'all 0.3s ease',
+                            transition: 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)',
+                        }}
+                        onMouseEnter={(e) => {
+                            e.currentTarget.style.boxShadow = '0 20px 50px rgba(249, 115, 22, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.15)';
+                            e.currentTarget.style.borderColor = 'rgba(255, 255, 255, 0.2)';
+                        }}
+                        onMouseLeave={(e) => {
+                            e.currentTarget.style.boxShadow = '0 15px 40px rgba(249, 115, 22, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.1)';
+                            e.currentTarget.style.borderColor = 'rgba(255, 255, 255, 0.1)';
                         }}
                     >
+                        <div style={{
+                            position: 'absolute',
+                            inset: 0,
+                            backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E")`,
+                            opacity: 0.03,
+                            mixBlendMode: 'overlay',
+                            pointerEvents: 'none',
+                        }}></div>
                         <div style={{
                             position: 'absolute',
                             right: '-20px',

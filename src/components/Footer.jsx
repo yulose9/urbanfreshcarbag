@@ -9,13 +9,14 @@ export default function Footer() {
             { label: 'Fresh Produce', href: '#showcase' },
             { label: 'Daily Essentials', href: '#showcase' },
             { label: 'Meat & Poultry', href: '#showcase' },
-            { label: 'Palengke Service', href: '#' },
+            { label: 'Rent a Stall', href: '#contact' },
         ],
         quickLinks: [
             { label: 'Home', href: '#hero' },
             { label: 'What We Offer', href: '#showcase' },
             { label: 'Why Choose Us', href: '#benefits' },
             { label: 'Location', href: '#location' },
+            { label: 'Contact Us', href: '#contact' },
         ],
     };
 

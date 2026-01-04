@@ -68,6 +68,10 @@
 
 html {
   scroll-behavior: smooth;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
 }
 
 body {
@@ -76,7 +80,13 @@ body {
   color: var(--text-main);
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100vh;
+  overflow-x: hidden;
 }
+
 
 h1,
 h2,
@@ -173,50 +183,31 @@ button {
   display: none;
 }
 
-/* Navbar */
+/* Navbar - Floating Pill (styles handled in component) */
 .navbar {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  z-index: 50;
-  padding: 1rem 0;
-  transition: background 0.3s;
-  background: rgba(255, 255, 255, 0.95);
-  backdrop-filter: blur(8px);
-  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+  /* Styles are now inline in the Navbar component for the floating pill design */
 }
 
 .nav-content {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
+  /* Styles are now inline in the Navbar component */
 }
 
 .brand {
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 1.5rem;
-  color: var(--primary);
-  text-decoration: none;
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
+  /* Styles are now inline in the Navbar component */
 }
+
 
 /* Hero */
 .hero {
   position: relative;
-  min-height: 85vh;
+  min-height: 100vh;
   display: flex;
   align-items: center;
   color: white;
   overflow: hidden;
-  margin-top: 60px;
-  /* Offset for fixed nav */
-  padding-top: 2rem;
   padding-bottom: 2rem;
 }
+
 
 .hero-background {
   position: absolute;
@@ -874,6 +865,79 @@ button {
     grid-template-columns: 1fr !important;
     gap: 2rem !important;
   }
+
+  /* Floating Badges - Creative Mobile Redesign */
+  /* Hide desktop-only badges */
+  .floating-badge-desktop {
+    display: none !important;
+  }
+
+  /* Near You - Top Right (visible, small) */
+  .floating-badge-mobile-right {
+    width: 60px !important;
+    height: 60px !important;
+    right: 3% !important;
+    top: 100px !important;
+    padding: 0.4rem !important;
+  }
+
+  .floating-badge-mobile-right>div:first-child {
+    font-size: 1.3rem !important;
+    margin-bottom: 0.1rem !important;
+  }
+
+  .floating-badge-mobile-right>div:last-child {
+    font-size: 0.5rem !important;
+  }
+
+  /* Open Daily - Top Left (visible, small) */
+  .floating-badge-mobile-left {
+    width: 60px !important;
+    height: 60px !important;
+    left: 3% !important;
+    top: 100px !important;
+    bottom: auto !important;
+    padding: 0.4rem !important;
+  }
+
+  .floating-badge-mobile-left>div:first-child {
+    font-size: 1.3rem !important;
+    margin-bottom: 0.1rem !important;
+  }
+
+  .floating-badge-mobile-left>div:last-child {
+    font-size: 0.5rem !important;
+  }
+
+  /* Local Favorite - Hide on mobile, too cluttered */
+  .floating-badge-mobile-center {
+    display: none !important;
+  }
+
+  /* Trust Badges - Mobile Improvements */
+  .hero-trust-badges {
+    width: 100% !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 0.75rem !important;
+    padding: 1rem !important;
+    margin-top: 2rem !important;
+  }
+
+  .trust-badge-item {
+    font-size: 0.75rem !important;
+    width: 100%;
+  }
+
+  .trust-badge-item span {
+    font-size: 0.75rem !important;
+  }
+
+  .trust-badge-item svg {
+    width: 14px !important;
+    height: 14px !important;
+  }
 }
 
 /* Tablets and Small Laptops (up to 768px) */
@@ -891,7 +955,8 @@ button {
   }
 
   .hero {
-    margin-top: 55px;
+    margin-top: 0;
+    min-height: 100vh;
   }
 
   .hero-title {
@@ -1006,4 +1071,141 @@ button {
     bottom: max(1.5rem, env(safe-area-inset-bottom) + 1rem);
     right: max(1.5rem, env(safe-area-inset-right));
   }
+}
+
+/* Custom Animations */
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7);
+  }
+
+  70% {
+    box-shadow: 0 0 0 6px rgba(34, 197, 94, 0);
+  }
+
+  100% {
+    box-shadow: 0 0 0 0 rgba(34, 197, 94, 0);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes float {
+
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes float-slow {
+
+  0%,
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+
+  50% {
+    transform: translateY(-15px) rotate(2deg);
+  }
+}
+
+@keyframes gradient-shift {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes bounce-subtle {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes wiggle {
+
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+
+  25% {
+    transform: rotate(-5deg);
+  }
+
+  75% {
+    transform: rotate(5deg);
+  }
+}
+
+@keyframes scale-pulse {
+
+  0%,
+  100% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+.text-gray-300 {
+  color: #d1d5db;
+}
+
+/* Animation utility classes */
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+.animate-float-slow {
+  animation: float-slow 4s ease-in-out infinite;
+}
+
+.animate-shimmer {
+  animation: shimmer 1.5s infinite;
+}
+
+.animate-gradient {
+  background-size: 200% auto;
+  animation: gradient-shift 3s ease infinite;
+}
+
+.animate-bounce-subtle {
+  animation: bounce-subtle 2s ease-in-out infinite;
+}
+
+.animate-wiggle:hover {
+  animation: wiggle 0.5s ease-in-out;
+}
+
+.animate-scale-pulse {
+  animation: scale-pulse 2s ease-in-out infinite;
 }

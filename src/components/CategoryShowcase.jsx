@@ -7,7 +7,7 @@ const categories = [
         id: 1,
         title: 'Fresh Produce',
         desc: 'Hand-picked fruits and vegetables sourced from local farmers. Quality you can see and taste.',
-        image: '/products/tomato.png',
+        image: '/fresh-produce.jpeg',
         gradient: 'linear-gradient(135deg, #dcfce7 0%, #bbf7d0 100%)',
         iconBg: 'linear-gradient(135deg, #22c55e 0%, #16a34a 100%)',
         accent: '#16a34a',
@@ -16,7 +16,7 @@ const categories = [
         id: 2,
         title: 'Daily Essentials',
         desc: 'Everything you need for your pantry, stocked fresh daily. Rice, oil, condiments, and more.',
-        image: '/products/cucumber.png',
+        image: '/daily-essentials.jpeg',
         gradient: 'linear-gradient(135deg, #ffedd5 0%, #fed7aa 100%)',
         iconBg: 'linear-gradient(135deg, #f97316 0%, #ea580c 100%)',
         accent: '#ea580c',
@@ -25,7 +25,7 @@ const categories = [
         id: 3,
         title: 'Meat & Poultry',
         desc: 'Clean, fresh cuts prepared by our expert team. Quality meat for every meal.',
-        image: '/products/capsicum.png',
+        image: '/meat-and-poultry.jpeg',
         gradient: 'linear-gradient(135deg, #fee2e2 0%, #fecaca 100%)',
         iconBg: 'linear-gradient(135deg, #ef4444 0%, #dc2626 100%)',
         accent: '#dc2626',
@@ -233,37 +233,32 @@ export default function CategoryShowcase() {
                         >
                             {/* Image Area */}
                             <div style={{
-                                height: '200px',
-                                background: cat.gradient,
-                                display: 'flex',
-                                alignItems: 'center',
-                                justifyContent: 'center',
+                                height: '240px',
                                 position: 'relative',
                                 overflow: 'hidden',
                             }}>
-                                {/* Decorative Circle */}
-                                <div style={{
-                                    position: 'absolute',
-                                    width: '200px',
-                                    height: '200px',
-                                    borderRadius: '50%',
-                                    background: 'rgba(255, 255, 255, 0.4)',
-                                    filter: 'blur(40px)',
-                                }}></div>
                                 <motion.img
                                     src={cat.image}
                                     alt={cat.title}
-                                    whileHover={{ scale: 1.15, rotate: 5 }}
+                                    whileHover={{ scale: 1.05 }}
                                     transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
                                     style={{
-                                        width: '65%',
-                                        height: '65%',
-                                        objectFit: 'contain',
-                                        position: 'relative',
-                                        zIndex: 1,
-                                        filter: 'drop-shadow(0 10px 25px rgba(0, 0, 0, 0.15))',
+                                        width: '100%',
+                                        height: '100%',
+                                        objectFit: 'cover',
+                                        objectPosition: 'center',
                                     }}
                                 />
+                                {/* Gradient Overlay for text readability if needed */}
+                                <div style={{
+                                    position: 'absolute',
+                                    bottom: 0,
+                                    left: 0,
+                                    right: 0,
+                                    height: '60px',
+                                    background: `linear-gradient(to top, ${cat.gradient.match(/#[0-9a-f]{6}/i)?.[0] || '#ffffff'}dd, transparent)`,
+                                    pointerEvents: 'none',
+                                }}></div>
                             </div>
 
                             {/* Content Area */}
@@ -280,243 +275,225 @@ export default function CategoryShowcase() {
                                 <p style={{
                                     color: 'var(--text-muted)',
                                     lineHeight: 1.7,
-                                    marginBottom: '1.5rem',
                                 }}>
                                     {cat.desc}
                                 </p>
-                                <motion.div
-                                    whileHover={{ x: 5 }}
-                                    style={{
-                                        display: 'inline-flex',
-                                        alignItems: 'center',
-                                        gap: '0.5rem',
-                                        color: cat.accent,
-                                        fontWeight: 600,
-                                        fontSize: '0.9rem',
-                                    }}
-                                >
-                                    Learn More <ArrowRight size={16} />
-                                </motion.div>
                             </div>
                         </motion.div>
                     ))}
                 </motion.div>
 
-                {/* Testimonials Section */}
+                {/* Customer Stories Section - Redesigned */}
                 <motion.div
                     initial={{ opacity: 0, y: 40 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{ duration: 0.8, delay: 0.3 }}
                     style={{
-                        marginTop: '4rem',
-                        background: 'linear-gradient(135deg, #16a34a 0%, #15803d 50%, #14532d 100%)',
-                        borderRadius: '2rem',
-                        padding: 'clamp(2rem, 5vw, 4rem)',
-                        position: 'relative',
-                        overflow: 'hidden',
-                        boxShadow: '0 25px 60px rgba(22, 163, 74, 0.3)',
+                        marginTop: '6rem',
                     }}
                 >
-                    {/* Background Pattern */}
-                    <div style={{
-                        position: 'absolute',
-                        inset: 0,
-                        opacity: 0.1,
-                        backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.4'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`,
-                    }}></div>
-
-                    {/* Large Quote Icon */}
-                    <div style={{
-                        position: 'absolute',
-                        top: '1.5rem',
-                        left: '2rem',
-                        opacity: 0.15,
-                    }}>
-                        <Quote size={80} color="white" />
-                    </div>
-
-                    <div style={{ position: 'relative', zIndex: 1 }}>
-                        {/* Header */}
-                        <div style={{
-                            textAlign: 'center',
-                            marginBottom: '2rem',
-                        }}>
-                            <span style={{
+                    {/* Section Header */}
+                    <div style={{ textAlign: 'center', marginBottom: '3rem' }}>
+                        <motion.span
+                            initial={{ opacity: 0, scale: 0.9 }}
+                            whileInView={{ opacity: 1, scale: 1 }}
+                            viewport={{ once: true }}
+                            style={{
                                 display: 'inline-flex',
                                 alignItems: 'center',
                                 gap: '0.5rem',
                                 padding: '0.5rem 1rem',
-                                background: 'rgba(255, 255, 255, 0.15)',
-                                backdropFilter: 'blur(10px)',
+                                background: 'linear-gradient(135deg, rgba(249, 115, 22, 0.1) 0%, rgba(249, 115, 22, 0.05) 100%)',
                                 borderRadius: '9999px',
-                                color: 'white',
+                                color: 'var(--accent)',
                                 fontWeight: 600,
-                                fontSize: '0.8rem',
+                                fontSize: '0.85rem',
                                 letterSpacing: '0.05em',
                                 textTransform: 'uppercase',
-                                border: '1px solid rgba(255, 255, 255, 0.2)',
-                            }}>
-                                <Star size={14} fill="white" />
-                                Customer Stories
-                            </span>
-                        </div>
-
-                        {/* Testimonial Carousel */}
-                        <div style={{
-                            maxWidth: '700px',
-                            margin: '0 auto',
-                            textAlign: 'center',
-                            minHeight: '180px',
-                            display: 'flex',
-                            flexDirection: 'column',
-                            justifyContent: 'center',
+                                marginBottom: '1rem',
+                                border: '1px solid rgba(249, 115, 22, 0.15)',
+                            }}
+                        >
+                            <Star size={14} fill="var(--accent)" />
+                            Customer Stories
+                        </motion.span>
+                        <h2 style={{
+                            fontFamily: 'var(--font-display)',
+                            fontSize: 'clamp(2rem, 5vw, 3rem)',
+                            fontWeight: 700,
+                            color: 'var(--text-main)',
+                            lineHeight: 1.1,
+                            marginBottom: '1rem',
                         }}>
-                            <AnimatePresence mode="wait">
-                                <motion.div
-                                    key={currentTestimonial}
-                                    initial={{ opacity: 0, y: 20 }}
-                                    animate={{ opacity: 1, y: 0 }}
-                                    exit={{ opacity: 0, y: -20 }}
-                                    transition={{ duration: 0.5 }}
-                                >
-                                    {/* Stars */}
-                                    <div style={{
-                                        display: 'flex',
-                                        justifyContent: 'center',
-                                        gap: '4px',
-                                        marginBottom: '1.5rem',
-                                    }}>
-                                        {[...Array(testimonials[currentTestimonial].rating)].map((_, i) => (
-                                            <Star key={i} size={20} fill="#fbbf24" color="#fbbf24" />
-                                        ))}
-                                    </div>
+                            Loved by Our
+                            <br />
+                            <span style={{
+                                background: 'linear-gradient(135deg, #f97316 0%, #ea580c 100%)',
+                                WebkitBackgroundClip: 'text',
+                                WebkitTextFillColor: 'transparent',
+                                backgroundClip: 'text',
+                            }}>Community</span>
+                        </h2>
+                        <p style={{
+                            color: 'var(--text-muted)',
+                            fontSize: '1.125rem',
+                            maxWidth: '600px',
+                            margin: '0 auto',
+                            lineHeight: 1.7,
+                        }}>
+                            Don't just take our word for it. Here's what our neighbors have to say.
+                        </p>
+                    </div>
 
-                                    {/* Quote */}
-                                    <p style={{
-                                        fontFamily: 'var(--font-display)',
-                                        fontSize: 'clamp(1.25rem, 3vw, 1.75rem)',
-                                        fontWeight: 500,
-                                        color: 'white',
-                                        lineHeight: 1.5,
-                                        marginBottom: '2rem',
-                                    }}>
-                                        "{testimonials[currentTestimonial].quote}"
-                                    </p>
+                    {/* Testimonial Cards Grid */}
+                    <motion.div
+                        variants={containerVariants}
+                        initial="hidden"
+                        whileInView="visible"
+                        viewport={{ once: true }}
+                        style={{
+                            display: 'grid',
+                            gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
+                            gap: '1.5rem',
+                        }}
+                    >
+                        {testimonials.map((testimonial, index) => (
+                            <motion.div
+                                key={testimonial.id}
+                                variants={itemVariants}
+                                whileHover={{ y: -8, scale: 1.02 }}
+                                style={{
+                                    background: 'white',
+                                    borderRadius: '1.5rem',
+                                    padding: '2rem',
+                                    boxShadow: '0 4px 20px rgba(0, 0, 0, 0.06)',
+                                    border: '1px solid rgba(0, 0, 0, 0.04)',
+                                    position: 'relative',
+                                    overflow: 'hidden',
+                                    transition: 'all 0.3s ease',
+                                    cursor: 'pointer',
+                                }}
+                                onMouseEnter={(e) => {
+                                    e.currentTarget.style.boxShadow = '0 20px 50px rgba(249, 115, 22, 0.15)';
+                                    e.currentTarget.style.borderColor = 'rgba(249, 115, 22, 0.2)';
+                                }}
+                                onMouseLeave={(e) => {
+                                    e.currentTarget.style.boxShadow = '0 4px 20px rgba(0, 0, 0, 0.06)';
+                                    e.currentTarget.style.borderColor = 'rgba(0, 0, 0, 0.04)';
+                                }}
+                            >
+                                {/* Quote Icon - Decorative */}
+                                <div style={{
+                                    position: 'absolute',
+                                    top: '1rem',
+                                    right: '1rem',
+                                    opacity: 0.1,
+                                }}>
+                                    <Quote size={50} color="#f97316" />
+                                </div>
 
-                                    {/* Author */}
+                                {/* Stars */}
+                                <div style={{
+                                    display: 'flex',
+                                    gap: '3px',
+                                    marginBottom: '1rem',
+                                }}>
+                                    {[...Array(testimonial.rating)].map((_, i) => (
+                                        <Star
+                                            key={i}
+                                            size={16}
+                                            fill="#fbbf24"
+                                            color="#fbbf24"
+                                            style={{
+                                                filter: 'drop-shadow(0 1px 2px rgba(251, 191, 36, 0.3))'
+                                            }}
+                                        />
+                                    ))}
+                                </div>
+
+                                {/* Quote Text */}
+                                <p style={{
+                                    color: 'var(--text-main)',
+                                    fontSize: '0.95rem',
+                                    lineHeight: 1.7,
+                                    marginBottom: '1.5rem',
+                                    position: 'relative',
+                                    zIndex: 1,
+                                }}>
+                                    "{testimonial.quote}"
+                                </p>
+
+                                {/* Author Info */}
+                                <div style={{
+                                    display: 'flex',
+                                    alignItems: 'center',
+                                    gap: '0.75rem',
+                                    paddingTop: '1rem',
+                                    borderTop: '1px solid rgba(0, 0, 0, 0.06)',
+                                }}>
+                                    {/* Avatar with Gradient */}
                                     <div style={{
+                                        width: '44px',
+                                        height: '44px',
+                                        borderRadius: '50%',
+                                        background: `linear-gradient(135deg, ${index === 0 ? '#22c55e, #16a34a' :
+                                            index === 1 ? '#f97316, #ea580c' :
+                                                index === 2 ? '#a855f7, #9333ea' :
+                                                    '#3b82f6, #2563eb'
+                                            })`,
                                         display: 'flex',
                                         alignItems: 'center',
                                         justifyContent: 'center',
-                                        gap: '1rem',
+                                        fontWeight: 700,
+                                        color: 'white',
+                                        fontSize: '0.85rem',
+                                        flexShrink: 0,
+                                        boxShadow: '0 4px 12px rgba(0, 0, 0, 0.15)',
                                     }}>
+                                        {testimonial.avatar}
+                                    </div>
+
+                                    <div style={{ flex: 1 }}>
                                         <div style={{
-                                            width: '48px',
-                                            height: '48px',
-                                            borderRadius: '50%',
-                                            background: 'rgba(255, 255, 255, 0.2)',
                                             display: 'flex',
                                             alignItems: 'center',
-                                            justifyContent: 'center',
-                                            fontWeight: 700,
-                                            color: 'white',
-                                            fontSize: '0.9rem',
+                                            gap: '0.4rem',
+                                            marginBottom: '0.15rem',
                                         }}>
-                                            {testimonials[currentTestimonial].avatar}
-                                        </div>
-                                        <div style={{ textAlign: 'left' }}>
                                             <p style={{
-                                                color: 'white',
+                                                color: 'var(--text-main)',
                                                 fontWeight: 600,
-                                                marginBottom: '0.25rem',
+                                                fontSize: '0.9rem',
                                             }}>
-                                                {testimonials[currentTestimonial].author}
+                                                {testimonial.author}
                                             </p>
-                                            <p style={{
-                                                color: 'rgba(255, 255, 255, 0.7)',
-                                                fontSize: '0.875rem',
+                                            {/* Verified Badge */}
+                                            <div style={{
+                                                width: '16px',
+                                                height: '16px',
+                                                borderRadius: '50%',
+                                                background: '#22c55e',
+                                                display: 'flex',
+                                                alignItems: 'center',
+                                                justifyContent: 'center',
                                             }}>
-                                                {testimonials[currentTestimonial].role}
-                                            </p>
+                                                <svg width="10" height="10" viewBox="0 0 10 10" fill="none">
+                                                    <path d="M8.5 2.5L3.75 7.25L1.5 5" stroke="white" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                                                </svg>
+                                            </div>
                                         </div>
+                                        <p style={{
+                                            color: 'var(--text-muted)',
+                                            fontSize: '0.8rem',
+                                        }}>
+                                            {testimonial.role}
+                                        </p>
                                     </div>
-                                </motion.div>
-                            </AnimatePresence>
-                        </div>
-
-                        {/* Navigation */}
-                        <div style={{
-                            display: 'flex',
-                            alignItems: 'center',
-                            justifyContent: 'center',
-                            gap: '1rem',
-                            marginTop: '2rem',
-                        }}>
-                            <motion.button
-                                whileHover={{ scale: 1.1 }}
-                                whileTap={{ scale: 0.95 }}
-                                onClick={prevTestimonial}
-                                style={{
-                                    width: '44px',
-                                    height: '44px',
-                                    borderRadius: '50%',
-                                    background: 'rgba(255, 255, 255, 0.15)',
-                                    border: '1px solid rgba(255, 255, 255, 0.2)',
-                                    color: 'white',
-                                    display: 'flex',
-                                    alignItems: 'center',
-                                    justifyContent: 'center',
-                                    cursor: 'pointer',
-                                    backdropFilter: 'blur(10px)',
-                                }}
-                            >
-                                <ChevronLeft size={20} />
-                            </motion.button>
-
-                            {/* Dots */}
-                            <div style={{ display: 'flex', gap: '0.5rem' }}>
-                                {testimonials.map((_, index) => (
-                                    <button
-                                        key={index}
-                                        onClick={() => setCurrentTestimonial(index)}
-                                        style={{
-                                            width: index === currentTestimonial ? '24px' : '8px',
-                                            height: '8px',
-                                            borderRadius: '9999px',
-                                            background: index === currentTestimonial
-                                                ? 'white'
-                                                : 'rgba(255, 255, 255, 0.3)',
-                                            border: 'none',
-                                            cursor: 'pointer',
-                                            transition: 'all 0.3s ease',
-                                        }}
-                                    />
-                                ))}
-                            </div>
-
-                            <motion.button
-                                whileHover={{ scale: 1.1 }}
-                                whileTap={{ scale: 0.95 }}
-                                onClick={nextTestimonial}
-                                style={{
-                                    width: '44px',
-                                    height: '44px',
-                                    borderRadius: '50%',
-                                    background: 'rgba(255, 255, 255, 0.15)',
-                                    border: '1px solid rgba(255, 255, 255, 0.2)',
-                                    color: 'white',
-                                    display: 'flex',
-                                    alignItems: 'center',
-                                    justifyContent: 'center',
-                                    cursor: 'pointer',
-                                    backdropFilter: 'blur(10px)',
-                                }}
-                            >
-                                <ChevronRight size={20} />
-                            </motion.button>
-                        </div>
-                    </div>
+                                </div>
+                            </motion.div>
+                        ))}
+                    </motion.div>
                 </motion.div>
             </div>
         </section>

@@ -233,12 +233,14 @@ export default function Location() {
 
                     {/* Map */}
                     <motion.div
+                        className="location-map"
                         initial={{ opacity: 0, x: 40 }}
                         whileInView={{ opacity: 1, x: 0 }}
                         viewport={{ once: true }}
                         transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
                         style={{
                             height: '500px',
+                            minHeight: '350px',
                             borderRadius: '1.5rem',
                             overflow: 'hidden',
                             boxShadow: '0 25px 60px rgba(0, 0, 0, 0.12)',
@@ -260,13 +262,11 @@ export default function Location() {
                         <iframe
                             width="100%"
                             height="100%"
-                            frameBorder="0"
-                            scrolling="no"
-                            marginHeight="0"
-                            marginWidth="0"
-                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d482.5!2d120.93805!3d14.40335!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3397d41d8b9a5555%3A0x8888888888888888!2sUrban%20Fresh%20Carbag!5e0!3m2!1sen!2sph!4v1704300000000"
+                            style={{ border: 0, display: 'block' }}
+                            loading="lazy"
+                            allowFullScreen
+                            src={`https://www.google.com/maps/embed/v1/place?q=place_id:${import.meta.env.VITE_GOOGLE_MAPS_PLACE_ID}&key=${import.meta.env.VITE_GOOGLE_MAPS_API_KEY}`}
                             title="Urban Fresh Carbag Location"
-                            style={{ display: 'block' }}
                         ></iframe>
                     </motion.div>
                 </div>
@@ -276,6 +276,19 @@ export default function Location() {
                 @media (max-width: 900px) {
                     #location .container > div {
                         grid-template-columns: 1fr !important;
+                    }
+                    .location-map {
+                        height: 350px !important;
+                        min-height: 300px !important;
+                        margin-top: 1rem;
+                    }
+                }
+                @media (max-width: 480px) {
+                    .location-map {
+                        height: 300px !important;
+                        min-height: 280px !important;
+                        border-radius: 1rem !important;
+                        border-width: 3px !important;
                     }
                 }
             `}</style>
